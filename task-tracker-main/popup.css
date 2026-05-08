@@ -1,0 +1,1578 @@
+/* --- RESET Y BASE --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0f172a; /* Fondo oscuro profundo */
+    color: #e2e8f0; /* Texto claro */
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    width: 360px; /* Ancho estándar cómodo */
+    font-size: 14px;
+}
+
+.main-container {
+    padding: 20px;
+}
+
+/* --- HEADER --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.icon-header {
+    color: #64748b;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* --- TABS (Pestañas) --- */
+.tabs-container {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.tab {
+    background: none;
+    border: none;
+    color: #64748b; /* Color inactivo */
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 4px;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.tab:hover {
+    color: #e2e8f0;
+}
+
+/* Indicador de pestaña activa */
+.tab.active {
+    color: #3b82f6; /* Azul brillante */
+}
+
+.tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #3b82f6;
+    border-radius: 2px 2px 0 0;
+}
+
+/* --- LÓGICA DE VISTAS (Ocultar/Mostrar) --- */
+.tab-content {
+    display: none;
+    animation: swiftFadeIn 0.25s ease-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes swiftFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- INPUTS Y FORMULARIO --- */
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: #1e293b; /* Fondo del input */
+    border: 1px solid #334155; /* Borde sutil */
+    border-radius: 8px;
+    color: #f1f5f9;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+input::placeholder {
+    color: #475569;
+}
+
+/* --- BOTÓN PRINCIPAL (Verde) --- */
+.action-container {
+    margin-top: 24px;
+}
+
+.btn-add {
+    background-color: #22c55e; /* Verde vibrante restaurado */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    width: 100%;
+    height: 48px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.btn-add:hover {
+    background-color: #16a34a;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateY(-1px);
+}
+
+.btn-add:active {
+    transform: translateY(1px);
+    background-color: #15803d;
+}
+
+/* Mensaje de éxito */
+#success-msg {
+    display: none;
+    color: #22c55e;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+/* --- VISTA OVERVIEW (Lista de Tareas) --- */
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Tarjeta de Tarea Individual */
+.task-item {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.task-item:hover {
+    border-color: #475569;
+}
+
+.task-info {
+    display: flex;
+    flex-direction: column;
+    max-width: 65%;
+}
+/* ... Estilos anteriores ... */
+
+.task-info {
+    display: flex;
+    flex-direction: column;
+    max-width: 90%; /* Reducimos un poco para dar espacio al timer si crece */
+}
+
+/* Estilo "Reloj Digital" para que se vea bien claro */
+.task-timer {
+    display: block;              /* Asegura que ocupe su propia línea */
+    font-family: 'Courier New', Courier, monospace; /* Fuente de reloj */
+    font-size: 1.1rem;           /* Tamaño grande */
+    color: #cbd5e1;              /* Color gris claro por defecto */
+    background-color: #0f172a;   /* Fondo oscuro para contraste */
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+    width: fit-content;          /* Que se ajuste al tamaño del texto */
+    font-weight: bold;
+    border: 1px solid #334155;
+}
+
+/* Cuando le das Play, se pone verde brillante */
+.task-item.running .task-timer {
+    color: #4ade80;              /* Verde neón */
+    border-color: #4ade80;       /* Borde verde */
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.2); /* Resplandor */
+}
+
+/* ... Resto de los estilos ... */
+
+.task-cycle {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.task-text {
+    font-size: 1rem;
+    color: #f1f5f9;
+    font-weight: 500;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+/* Estado completado */
+.task-item.completed {
+    background-color: #182335;
+    border-color: #27354f;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+/* Botones de acción pequeños */
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-action {
+    background: #334155;
+    border: none;
+    color: #cbd5e1;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 15px;
+}
+
+.btn-action:hover { background: #475569; color: white; }
+
+/* Colores específicos al pasar el mouse */
+.btn-play:hover { background: #3b82f6; }
+.btn-check:hover { background: #22c55e; }
+.btn-delete:hover { background: #ef4444; }
+
+.btn-play.active {
+    background: #3b82f6;
+    color: white;
+}
+
+/* Estado vacío en Overview */
+#empty-state {
+    /* Tu diseño actual (borde punteado, etc) */
+    border: 1px dashed #475569;
+    padding: 20px;
+    text-align: center;
+    color: #64748b;
+    border-radius: 8px;
+    margin-top: 15px;
+    
+    /* Por defecto oculto, el JS se encarga de mostrarlo si hace falta */
+    display: none; 
+}
+
+/* --- ESTILOS DEL AUTOCOMPLETADO (DROPDOWN) --- */
+
+.suggestions-list {
+    display: none; /* Oculto por defecto */
+    position: absolute;
+    top: 100%; /* Justo debajo del input */
+    left: 0;
+    width: 100%;
+    max-height: 200px; /* Si es muy larga, hace scroll */
+    overflow-y: auto;
+    background-color: #1e293b; /* Mismo color del input */
+    border: 1px solid #334155;
+    border-top: none; /* Para que parezca unido al input */
+    border-radius: 0 0 8px 8px;
+    z-index: 100; /* Para que flote encima del botón verde */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* Elemento individual de la lista */
+.suggestions-list li {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    border-bottom: 1px solid #334155;
+    transition: background 0.2s;
+}
+
+.suggestions-list li:last-child {
+    border-bottom: none;
+}
+
+/* Hover sobre la opción */
+.suggestions-list li:hover {
+    background-color: #3b82f6; /* Azul al pasar el mouse */
+    color: white;
+}
+
+/* Scrollbar personalizada para la lista (opcional, para que se vea elegante) */
+.suggestions-list::-webkit-scrollbar {
+    width: 6px;
+}
+.suggestions-list::-webkit-scrollbar-track {
+    background: #1e293b; 
+}
+.suggestions-list::-webkit-scrollbar-thumb {
+    background: #475569; 
+    border-radius: 3px;
+}
+
+/* --- TARJETA VERTICAL (Estilo Card) --- */
+.task-item {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column; /* <--- ESTA ES LA CLAVE: Elementos uno debajo del otro */
+    gap: 12px; /* Espacio entre el texto y los controles */
+}
+
+/* Fila superior: Solo Texto e Info */
+.task-header-row {
+    display: flex;
+    flex-direction: column; /* Texto del ciclo arriba, Tarea abajo */
+    width: 100%;
+}
+
+.task-info {
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* Asegura que ocupe todo el ancho */
+}
+
+.task-cycle {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-bottom: 4px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.task-text {
+    font-size: 1.1rem; /* Texto más grande y legible */
+    color: white;
+    word-wrap: break-word;
+    line-height: 1.4;
+}
+
+/* Fila inferior: Timer a la izquierda, Botones a la derecha */
+.task-controls-bottom {
+    display: flex;
+    justify-content: space-between; /* Separa timer de botones */
+    align-items: center;
+    width: 100%;
+    padding-top: 8px;
+    border-top: 1px solid #334155; /* Línea sutil de separación */
+}
+
+/* Ajuste del Timer para que se vea bien abajo */
+.task-timer {
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #cbd5e1;
+    background-color: #0f172a;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* Mantener el resto igual (botones, etc.) */
+
+/* --- TIME LOG / REPORTE INTEGRADO --- */
+
+/* 1. EL CONTENEDOR (La caja oscura de abajo) */
+.task-log-container {
+    width: 100%;
+    display: none; /* Oculto hasta que das Check */
+    
+    /* MAGIA PARA ANCHO TOTAL: */
+    /* Como la tarjeta tiene padding de 16px, los márgenes negativos lo anulan */
+    margin-top: 12px;     
+    margin-left: -16px;   
+    margin-right: -16px;
+    margin-bottom: -16px; 
+    
+    /* ESTILO VISUAL: */
+    background-color: #0f172a; /* Un tono más oscuro para que parezca consola */
+    border-top: 1px solid #334155; /* Línea fina arriba para separar */
+    padding: 16px; /* Relleno interno para que el texto respire */
+    
+    /* Redondear solo abajo para encajar perfecto en la tarjeta */
+    border-radius: 0 0 10px 10px;
+    
+    animation: slideDown 0.2s ease-out;
+    
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. LA ETIQUETA (Título pequeño) */
+.log-label {
+    font-size: 0.7rem;
+    color: #64748b; /* Gris azulado */
+    margin-bottom: 8px;
+    display: block;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* 3. EL ÁREA DE TEXTO (Donde escribes) */
+.log-textarea {
+    width: 100%;
+    min-height: 80px;
+    
+    /* IMPORTANTE: Fondo transparente y sin bordes para integrarse */
+    background-color: transparent; 
+    border: none; 
+    outline: none;
+    
+    color: #cbd5e1; /* Texto claro */
+    font-family: 'Courier New', monospace; /* Fuente tipo código */
+    font-size: 0.9rem;
+    line-height: 1.5;
+    resize: vertical; /* Permite estirarlo si se necesita */
+}
+
+/* Scrollbar personalizada para que se vea elegante */
+.log-textarea::-webkit-scrollbar { width: 6px; }
+.log-textarea::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+
+/* --- ESTILO BOTÓN COPIAR --- */
+.btn-copy:hover {
+    background: #8b5cf6; /* Color Violeta */
+    color: white;
+    border-color: #8b5cf6;
+}
+
+/* Animación visual al copiar */
+.btn-copy.copied {
+    background-color: #8b5cf6;
+    color: white;
+    animation: copiedBounce 0.3s ease;
+}
+
+@keyframes copiedBounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* --- ESTILOS DEL SELECT (Dropdown) --- */
+.custom-select {
+    width: 100%;
+    padding: 14px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: white;
+    font-size: 0.95rem;
+    cursor: pointer;
+    appearance: none; /* Quita la flecha por defecto del navegador */
+    /* Dibuja una flecha personalizada elegante */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+.custom-select:focus { outline: none; border-color: #3b82f6; }
+
+/* --- ETIQUETA (BADGE) EN LA TARJETA --- */
+.task-item {
+    position: relative; /* Necesario para que la etiqueta quede anclada a la esquina de la tarjeta */
+}
+
+.task-info {
+    padding-right: 0px; /* Evita que los textos largos choquen por debajo de la etiqueta */
+}
+
+.task-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 0.55rem;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Colores de las etiquetas */
+.badge-utest { background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid #3b82f6; } /* Azul */
+.badge-client { background-color: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #ef4444; } /* Rojo */
+.badge-a11y { background-color: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid #10b981; } /* Verde */
+
+/* Ajuste de márgenes por haber invertido los textos */
+.task-text { margin-bottom: 4px; display: block; }
+.task-cycle { margin-top: 2px; margin-bottom: 0; display: block; }
+
+/* --- ESTILO DEL BANNER DE TIEMPO TOTAL --- */
+.total-time-banner {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.total-label {
+    font-size: 0.65rem;
+    color: #94a3b8;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.total-value {
+    font-family: 'Courier New', monospace;
+    font-size: 1.8rem; /* Más grande que los timers individuales */
+    color: #60a5fa;    /* Azul brillante para resaltar */
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+/* --- SEPARADOR DE FECHA --- */
+.date-separator {
+    width: 100%;
+    text-align: center;
+    margin: 25px 0 15px 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.date-separator span {
+    background-color: #0b1120; /* Color del fondo del popup */
+    padding: 0 15px;
+    color: #64748b;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    z-index: 1;
+}
+
+.date-separator::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #1e293b, transparent);
+    z-index: 0;
+}
+/* --- BOTÓN COPIAR TODO --- */
+.tabs {
+    display: flex;
+    align-items: center; /* Asegura que todo esté alineado verticalmente */
+}
+
+.btn-copy-tabs {
+    margin-left: auto; /* MÁGIA: Esto empuja el botón hacia la derecha del todo */
+    background: transparent;
+    color: #94a3b8; /* Gris azulado */
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-copy-tabs:hover {
+    background-color: #8b5cf6; /* Violeta al pasar el mouse */
+    color: white;
+    border-color: #8b5cf6;
+}
+
+.btn-copy-tabs.copied {
+    background-color: #10b981; /* Verde éxito */
+    color: white;
+    border-color: #10b981;
+}
+.btn-delete-all {
+    background: transparent;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    margin-left: 8px; /* Lo separa un poco del botón de copiar */
+}
+
+.btn-delete-all:hover {
+    background-color: #ef4444; /* Rojo peligro */
+    color: white;
+    border-color: #ef4444;
+}
+/* --- ESTILO PARA EDITAR TIEMPO MANUALMENTE --- */
+.task-timer {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.task-timer:hover {
+    color: #60a5fa; /* Se pinta de azul claro al pasar el mouse */
+    text-shadow: 0 0 8px rgba(96, 165, 250, 0.4); /* Leve resplandor */
+}
+/* --- ARRASTRAR Y SOLTAR (DRAG & DROP) --- */
+.task-item {
+    position: relative;
+    padding-top: 28px; /* Abre un espacio arriba para que el icono no pise los textos */
+}
+
+.drag-handle {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #475569;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 20px;
+    transition: color 0.2s;
+}
+
+.drag-handle:hover {
+    color: #94a3b8;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+/* Efecto visual de la tarjeta mientras la estás moviendo */
+.task-item.dragging {
+    opacity: 0.4;
+    border: 1px dashed #8b5cf6;
+    transform: scale(0.98);
+}
+
+/* --- ARRASTRAR Y SOLTAR (DRAG & DROP) --- */
+
+/* 1. Hacemos espacio arriba para el icono */
+.task-item {
+    position: relative;
+    padding-top: 28px !important; /* Espacio para que el grip no pise los textos */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Animación suave */
+}
+
+/* 2. Estilo del icono de agarre (6 puntitos) */
+.drag-handle {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #475569;
+    cursor: grab; /* Mano abierta indicando que se puede agarrar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px; /* Área de clic cómoda */
+    height: 20px;
+    z-index: 10;
+}
+
+.drag-handle:hover {
+    color: #94a3b8;
+}
+
+.drag-handle:active {
+    cursor: grabbing; /* Mano cerrada al arrastrar */
+}
+
+/* 3. Efecto visual de la tarjeta MIENTRAS se arrastra */
+.task-item.dragging {
+    opacity: 0.5; /* Transparente */
+    border: 2px dashed #8b5cf6; /* Borde violeta punteado */
+    transform: scale(0.95); /* Se encoge un poquito */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4); /* Sombra para dar efecto de "vuelo" */
+    z-index: 100;
+}
+.log-copy-wrapper {
+    position: relative;
+}
+
+.log-copy-wrapper .log-textarea {
+    width: 100%;
+    padding-right: 42px;
+}
+
+.btn-copy-log {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #3b4a66;
+    border-radius: 8px;
+    background: #24324a;
+    color: #9fb7d7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-copy-log:hover,
+.btn-copy-log:focus {
+    background: #2f4261;
+    color: #ffffff;
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+}
+
+.btn-copy-log.copied {
+    color: #ffffff;
+    background: #2563eb;
+}
+/* --- TARJETA SIMPLE: SOLO CONTROL DEL TIEMPO DE HOY --- */
+.task-time-box {
+    display: flex;
+    align-items: center;
+}
+
+/* --- TAREAS AGRUPADAS POR DÍA --- */
+.day-groups {
+    margin-bottom: 18px;
+}
+
+.day-groups:empty {
+    display: none;
+}
+
+.day-groups-title {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.day-group {
+    background-color: #111c30;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.day-group.today {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.15);
+}
+
+.day-group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background-color: #182335;
+    border-bottom: 1px solid #334155;
+}
+
+.day-group-date {
+    display: block;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.day-group-full-date {
+    display: block;
+    color: #94a3b8;
+    font-size: 0.7rem;
+    margin-top: 2px;
+}
+
+.day-group-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.day-group-total {
+    font-family: 'Courier New', monospace;
+    color: #60a5fa;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.btn-copy-day-group,
+.btn-copy-day-row {
+    border: 1px solid #334155;
+    border-radius: 7px;
+    background-color: #24324a;
+    color: #cbd5e1;
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 6px 8px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-copy-day-group:hover,
+.btn-copy-day-group:focus,
+.btn-copy-day-row:hover,
+.btn-copy-day-row:focus {
+    background-color: #8b5cf6;
+    border-color: #8b5cf6;
+    color: #ffffff;
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+}
+
+.btn-copy-day-group.copied,
+.btn-copy-day-row.copied {
+    background-color: #10b981;
+    border-color: #10b981;
+    color: #ffffff;
+}
+
+.day-group-entries {
+    display: flex;
+    flex-direction: column;
+}
+
+.day-task-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.75);
+}
+
+.day-task-row:last-child {
+    border-bottom: none;
+}
+
+.day-task-info {
+    min-width: 0;
+}
+
+.day-task-name {
+    display: block;
+    color: #f8fafc;
+    font-size: 0.85rem;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.day-task-meta {
+    display: block;
+    color: #94a3b8;
+    font-size: 0.68rem;
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.day-task-time {
+    font-family: 'Courier New', monospace;
+    color: #4ade80;
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* --- GRUPOS POR DÍA EXPANDIBLES --- */
+.day-group-header {
+    align-items: stretch;
+}
+
+.day-group-toggle {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.day-group-toggle:hover .day-group-date,
+.day-group-toggle:focus .day-group-date {
+    color: #60a5fa;
+}
+
+.day-group-toggle:focus {
+    outline: 2px solid #60a5fa;
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+.day-group-title-block {
+    min-width: 0;
+}
+
+.day-group-chevron {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.day-group.expanded .day-group-chevron {
+    transform: rotate(0deg);
+}
+
+.day-group.collapsed .day-group-chevron {
+    transform: rotate(-90deg);
+}
+
+.day-group.collapsed .day-group-header {
+    border-bottom: none;
+}
+
+.day-group-entries[hidden] {
+    display: none;
+}
+
+
+/* --- AJUSTE: GRUPOS POR DÍA CON TAREAS COLAPSABLES --- */
+.day-group {
+    background-color: #111c30;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.day-group.today {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.15);
+}
+
+.day-group-toggle {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 16px;
+    border: none;
+    background-color: #182335;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.day-group-toggle:hover,
+.day-group-toggle:focus {
+    background-color: #22304a;
+    outline: 2px solid #60a5fa;
+    outline-offset: -2px;
+}
+
+.day-group-date {
+    display: block;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.day-group-title-block {
+    min-width: 0;
+}
+
+.day-group-chevron {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.day-group.expanded .day-group-chevron {
+    transform: rotate(0deg);
+}
+
+.day-group.collapsed .day-group-chevron {
+    transform: rotate(-90deg);
+}
+
+.day-group-body {
+    border-top: 1px solid #334155;
+}
+
+.day-group-body[hidden] {
+    display: none;
+}
+
+.day-group-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background-color: #111c30;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.75);
+}
+
+.day-group-total {
+    font-family: 'Courier New', monospace;
+    color: #60a5fa;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.day-group-entries {
+    display: flex;
+    flex-direction: column;
+}
+
+.day-task-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.75);
+}
+
+.day-task-row:last-child {
+    border-bottom: none;
+}
+
+.day-task-info {
+    min-width: 0;
+}
+
+.day-task-name {
+    display: block;
+    color: #f8fafc;
+    font-size: 0.85rem;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.day-task-meta {
+    display: block;
+    color: #94a3b8;
+    font-size: 0.68rem;
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.day-task-time {
+    font-family: 'Courier New', monospace;
+    color: #4ade80;
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.btn-copy-day-group,
+.btn-copy-day-row {
+    border: 1px solid #334155;
+    border-radius: 7px;
+    background-color: #24324a;
+    color: #cbd5e1;
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 6px 8px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-copy-day-group:hover,
+.btn-copy-day-group:focus,
+.btn-copy-day-row:hover,
+.btn-copy-day-row:focus {
+    background-color: #8b5cf6;
+    border-color: #8b5cf6;
+    color: #ffffff;
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+}
+
+.btn-copy-day-group.copied,
+.btn-copy-day-row.copied {
+    background-color: #10b981;
+    border-color: #10b981;
+    color: #ffffff;
+}
+
+/* Ya no usamos header/actions separados para el grupo; el botón de fecha es el único elemento visible cuando está cerrado. */
+.day-group-header,
+.day-group-actions,
+.day-group-full-date {
+    display: none !important;
+}
+
+
+/* --- AJUSTE COMPACTO + SECCIÓN SCROLLABLE DE TAREAS --- */
+body {
+    font-size: 13px;
+}
+
+.main-container {
+    padding: 16px;
+}
+
+header {
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: 1rem;
+}
+
+.tabs-container {
+    margin-bottom: 18px;
+}
+
+.total-time-banner {
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+}
+
+.total-label {
+    font-size: 0.6rem;
+    letter-spacing: 1.2px;
+}
+
+.total-value {
+    font-size: 1.55rem;
+}
+
+.day-groups {
+    margin-bottom: 14px;
+}
+
+.day-groups-title,
+.tasks-section-title {
+    color: #94a3b8;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+}
+
+.day-group {
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.day-group-toggle {
+    padding: 10px 12px;
+}
+
+.day-group-date {
+    font-size: 0.9rem;
+}
+
+.day-group-chevron {
+    font-size: 0.8rem;
+}
+
+.day-group-toolbar {
+    padding: 8px 10px;
+}
+
+.day-group-total {
+    font-size: 0.78rem;
+}
+
+.day-task-row {
+    grid-template-columns: minmax(0, 1fr) auto 32px;
+    gap: 6px;
+    padding: 8px 10px;
+}
+
+.day-task-name {
+    font-size: 0.78rem;
+}
+
+.day-task-meta {
+    font-size: 0.62rem;
+}
+
+.day-task-time {
+    font-size: 0.76rem;
+}
+
+.btn-copy-day-group {
+    font-size: 0.68rem;
+    padding: 5px 8px;
+}
+
+.btn-copy-day-row {
+    width: 32px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-copy-day-row svg {
+    width: 15px;
+    height: 15px;
+}
+
+.tasks-section {
+    margin-top: 16px;
+}
+
+.tasks-scroll {
+    max-height: 560px; /* aprox. 5 tareas visibles; el resto queda dentro del scroll */
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-right: -4px;
+    scrollbar-gutter: stable;
+}
+
+.tasks-scroll:focus {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+    border-radius: 10px;
+}
+
+.tasks-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tasks-scroll::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+.tasks-scroll::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 3px;
+}
+
+.task-item {
+    padding: 22px 12px 12px !important;
+    margin-bottom: 10px;
+    gap: 8px;
+    border-radius: 10px;
+}
+
+.task-text {
+    font-size: 0.92rem;
+    line-height: 1.25;
+}
+
+.task-cycle {
+    font-size: 0.68rem;
+}
+
+.task-badge {
+    top: 10px;
+    right: 10px;
+    font-size: 0.5rem;
+    padding: 2px 6px;
+}
+
+.drag-handle {
+    top: 4px;
+    height: 18px;
+}
+
+.task-controls-bottom {
+    padding-top: 6px;
+}
+
+.task-timer {
+    font-size: 0.95rem;
+    padding: 3px 7px;
+    margin-top: 0;
+}
+
+.btn-action {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.task-actions {
+    gap: 6px;
+}
+
+.task-log-container {
+    margin-top: 10px;
+    margin-left: -12px;
+    margin-right: -12px;
+    margin-bottom: -12px;
+    padding: 12px;
+}
+
+.log-label {
+    font-size: 0.64rem;
+}
+
+.log-textarea {
+    font-size: 0.8rem;
+    min-height: 72px;
+}
+
+.btn-copy-log {
+    width: 28px;
+    height: 28px;
+}
+
+/* --- ACTUALIZACIÓN: historial compacto, búsqueda y limpieza automática --- */
+.day-groups-header,
+.tasks-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.day-groups-header .day-groups-title,
+.tasks-section-header .tasks-section-title {
+    margin: 0;
+}
+
+.day-groups-range,
+.tasks-section-note {
+    color: #64748b;
+    font-size: 0.62rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.day-groups-scroll {
+    max-height: 315px; /* mantiene visible aprox. 5 días y el resto queda compacto */
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-right: -4px;
+    scrollbar-gutter: stable;
+}
+
+.day-groups-scroll:focus {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+    border-radius: 10px;
+}
+
+.day-groups-scroll::-webkit-scrollbar,
+.tasks-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.day-groups-scroll::-webkit-scrollbar-track,
+.tasks-scroll::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+.day-groups-scroll::-webkit-scrollbar-thumb,
+.tasks-scroll::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 3px;
+}
+
+.btn-toggle-day-history {
+    width: 100%;
+    margin-top: 8px;
+    background: transparent;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    border-radius: 8px;
+    padding: 7px 10px;
+    cursor: pointer;
+    font-size: 0.68rem;
+    font-weight: 800;
+    transition: all 0.2s ease;
+}
+
+.btn-toggle-day-history:hover,
+.btn-toggle-day-history:focus {
+    background: #24324a;
+    color: #ffffff;
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+}
+
+.task-search-wrapper {
+    margin-bottom: 10px;
+}
+
+.task-search-label {
+    font-size: 0.62rem;
+    margin-bottom: 5px;
+}
+
+.task-search-input {
+    width: 100%;
+    padding: 10px 12px !important;
+    font-size: 0.78rem !important;
+    border-radius: 8px !important;
+}
+
+.task-search-empty {
+    display: none;
+    margin-bottom: 10px;
+}
+
+.task-item[hidden] {
+    display: none !important;
+}
+
+.tasks-scroll {
+    max-height: 500px; /* aprox. 5 tarjetas compactas */
+}
+
+.task-item {
+    padding: 20px 10px 10px !important;
+    margin-bottom: 8px;
+    gap: 7px;
+}
+
+.task-text {
+    font-size: 0.86rem;
+}
+
+.task-cycle,
+.day-task-meta {
+    font-size: 0.6rem;
+}
+
+.task-timer {
+    font-size: 0.9rem;
+}
+
+.day-group {
+    margin-bottom: 8px;
+}
+
+.day-group-toggle {
+    padding: 9px 10px;
+}
+
+.day-group-date {
+    font-size: 0.84rem;
+}
+
+.day-task-row {
+    padding: 7px 9px;
+}
+
+.day-task-name {
+    font-size: 0.74rem;
+}
+
+.day-task-time {
+    font-size: 0.72rem;
+}
+
+
+/* --- BOTÓN PARA MOSTRAR/OCULTAR EL REPORTE DE TAREAS COMPLETADAS --- */
+.btn-log-toggle {
+    align-self: center;
+    width: 30px;
+    height: 22px;
+    margin: -2px auto 0;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #e2e8f0;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-log-toggle:hover,
+.btn-log-toggle:focus-visible {
+    background-color: #334155;
+    color: #ffffff;
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+}
+
+.btn-log-toggle:active {
+    transform: scale(0.96);
+}
+
+.task-item:not(.completed) .btn-log-toggle {
+    display: none !important;
+}
